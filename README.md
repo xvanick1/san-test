@@ -3,17 +3,17 @@
 Klikateľný návrh nového webu San-Van (Fitclub a Sauna, Košice). Slúži na pripomienkovanie a schválenie vzhľadu, rozloženia a textov **pred plnou implementáciou**. Nie je to ostrý web.
 
 ## Čo je v návrhu
-- `index.html`: Úvod (rozcestník, hodiny oboch prevádzok, Naše prevádzky, Kde nás nájdete)
+- `index.html`: Úvod (rozcestník, novinky, hodiny oboch prevádzok, Naše prevádzky, Kde nás nájdete)
 - `fitclub.html`: Fitclub (otváracie hodiny a rozvrh, lekcie, cenník s vypínačom pre študentov a dôchodcov, galéria, kontakt)
 - `sauna.html`: Sauna (otváracie hodiny, návšteva sauny, cenník s vypínačom pre dôchodcov, prenájom pre skupiny, galéria, kontakt)
-- `ochrana-osobnych-udajov.html`: **iba šablóna** so žltými miestami na doplnenie
+- `ochrana-osobnych-udajov.html`: ochrana osobných údajov a cookies
 
-Hodiny, lekcie a ceny sa vypisujú zo súboru `data.js` (jeden zdroj údajov). Stačí ho zmeniť a zmena sa prejaví na všetkých stránkach.
+Hodiny, lekcie, ceny a novinky sa vypisujú zo súboru `data.js` (jeden zdroj údajov). Stačí ho zmeniť a zmena sa prejaví na všetkých stránkach.
 
 ## Čo ešte nie je finálne
 - Fotky sú zo súčasných webov a majú nízke rozlíšenie. Na ostrom webe budú nové alebo ostrejšie.
 - Logo je dočasné, upravený pôvodný obrázok. Nahradí ho vektorové logo.
-- Ochrana osobných údajov čaká na údaje prevádzkovateľa a na právnu kontrolu.
+- Darčeková permanentka čaká na obsah, cenu a platnosť.
 - Mapa Google sa načíta až po súhlase s cookies „Mapy Google“. Bez súhlasu je tam fotka miesta.
 - Formuláre, rezervácie, prepojenie s Google profilom ani administrácia (CMS) tu nie sú. Prídu pri plnej implementácii.
 - Web je zámerne skrytý pred vyhľadávačmi (`noindex`, `robots.txt`), aby nesúťažil so súčasným webom.

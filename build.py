@@ -12,9 +12,9 @@ SRC = ROOT / 'src'
 PAGES = {
     'index.html': {
         'page': 'home',
-        'title': 'San-Van Košice: fitclub a sauna od roku 1994',
-        'desc': 'Posilňovňa so skupinovými lekciami na Československej armády a sauna s tepidáriom na Strojárenskej. Obe prevádzky nájdete v Starom Meste Košíc, neďaleko radnice.',
-        'parts': ['home-hero', 'home-prevadzky', 'home-kontakt'],
+        'title': 'San-Van Košice: posilňovňa a sauna v Starom Meste od roku 1994',
+        'desc': 'Príďte si zacvičiť do posilňovne na Československej armády alebo si oddýchnuť do sauny na Strojárenskej. Obe nájdete v Starom Meste Košíc.',
+        'parts': ['home-hero', 'home-novinky', 'home-prevadzky', 'home-kontakt'],
     },
     'fitclub.html': {
         'page': 'fit',
@@ -32,13 +32,13 @@ PAGES = {
 
 # odkazy vpravo v menu podľa stránky
 LINKS = {
-    'home': [('#prevadzky', 'Prevádzky'), ('#kontakt', 'Kontakt')],
+    'home': [('#novinky', 'Novinky'), ('#prevadzky', 'Prevádzky'), ('#kontakt', 'Kontakt')],
     # rovnaká kostra pre obe prevádzky: Hodiny, (sekcia navyše), Cenník, Galéria, Kontakt
     'fit': [('#rozvrh', 'Hodiny'), ('#lekcie', 'Lekcie'), ('#cennik', 'Cenník'), ('#galeria', 'Galéria'), ('#kontakt', 'Kontakt')],
     'sauna': [('#sauna-hodiny', 'Hodiny'), ('#sauna-navsteva', 'Návšteva'), ('#sauna-cennik', 'Cenník'), ('#galeria', 'Galéria'), ('#kontakt', 'Kontakt')],
 }
 
-MOBILE = '''<a href="index.html">Úvod</a><span class="mh f">Fitclub</span><a href="fitclub.html">O fitclube</a><a href="fitclub.html#rozvrh">Otváracie hodiny a lekcie</a><a href="fitclub.html#lekcie">Lekcie a lektori</a><a href="fitclub.html#cennik">Cenník</a><a href="fitclub.html#galeria">Galéria</a><span class="mh s">Sauna</span><a href="sauna.html">O saune</a><a href="sauna.html#sauna-hodiny">Otváracie hodiny</a><a href="sauna.html#sauna-navsteva">Návšteva sauny</a><a href="sauna.html#sauna-cennik">Cenník</a><a href="sauna.html#galeria">Galéria</a><span class="mh">Kontakt</span><a href="index.html#kontakt">Kde nás nájdete</a>'''
+MOBILE = '''<a href="index.html">Úvod</a><a href="index.html#novinky">Novinky</a><span class="mh f">Fitclub</span><a href="fitclub.html">O fitclube</a><a href="fitclub.html#rozvrh">Otváracie hodiny a lekcie</a><a href="fitclub.html#lekcie">Lekcie a lektori</a><a href="fitclub.html#cennik">Cenník</a><a href="fitclub.html#galeria">Galéria</a><span class="mh s">Sauna</span><a href="sauna.html">O saune</a><a href="sauna.html#sauna-hodiny">Otváracie hodiny</a><a href="sauna.html#sauna-navsteva">Návšteva sauny</a><a href="sauna.html#sauna-cennik">Cenník</a><a href="sauna.html#galeria">Galéria</a><span class="mh">Kontakt</span><a href="index.html#kontakt">Kde nás nájdete</a>'''
 
 
 def nav(page):
@@ -71,9 +71,7 @@ def page(name, cfg):
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 </head>
 <body data-page="{cfg["page"]}">

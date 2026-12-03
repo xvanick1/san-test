@@ -1,5 +1,18 @@
 /* San-Van: jeden zdroj údajov pre všetky stránky (D-023). Na webe ich bude dodávať CMS. */
 window.SANVAN = {
+  /* Novinky na úvodnej stránke. Ukážu sa iba medzi dátumami from a to (vrátane), prvá platná je veľká, ostatné pod ňou.
+     Keď neplatí žiadna, sekcia aj odkazy na ňu zmiznú. Namiesto art: "gift" môže mať novinka fotku: photo + alt.
+     short = krátky názov v úvode pod slovom „Novinka" (dva krátke riadky). */
+  news: [
+    {
+      from: "2026-12-03", to: "2026-12-24",
+      title: "Darčeková permanentka",
+      short: ["Darčeková", "permanentka"],
+      text: "Ak ešte nemáte darček na Vianoce, môžete u nás kúpiť darčekovú permanentku, ktorá platí vo fitclube aj v saune. Zastavte sa na recepcii alebo nám zavolajte, radi vám o nej povieme viac.",
+      links: [["Kde nás nájdete", "#kontakt", "btn-yellow"]],
+      art: "gift"
+    }
+  ],
   lessons: [
     {
       "id": "pil",
@@ -47,7 +60,7 @@ window.SANVAN = {
           "17:00"
         ]
       ],
-      "desc": "Skupinová jazda na stacionárnych bicykloch v rytme hudby. Záťaž si nastavujete sami, takže tempo zvládnu začiatočníci aj pokročilí."
+      "desc": "Jazdíme spolu na stacionárnych bicykloch v rytme hudby, možno to poznáte ako spinning. Záťaž si nastavíte sami, takže to zvládnete, aj keď s cvičením len začínate."
     },
     {
       "id": "kal",
@@ -71,7 +84,7 @@ window.SANVAN = {
           "8:15"
         ]
       ],
-      "desc": "Pomalé a presné cviky s malým rozsahom pohybu. Posilňujú hlboké svaly brucha, stehien a zadku a sú šetrné ku kĺbom."
+      "desc": "Cvičíme pomaly a presne, s malými pohybmi. Posilníte si hlboké svaly brucha, stehien a zadku a pritom šetríte kĺby."
     },
     {
       "id": "seb",
@@ -94,19 +107,19 @@ window.SANVAN = {
           "18:15"
         ]
       ],
-      "desc": "Boj neprebieha len na ulici, ale aj v živote. Kurz spája bojové techniky, silový tréning, čínsku filozofiu a modernú psychológiu."
+      "desc": "Na kurze sa naučíte, ako sa ubrániť. Braňo v ňom spája bojové techniky, silový tréning, čínsku filozofiu a modernú psychológiu."
     },
     {
       "id": "box",
       "name": "Box",
       "with": "s trénerom",
-      "phone": "0905 787 930",
+      "phone": "055 625 56 45",
       "card": {
         "photo": "assets/lekcia-box.jpg",
         "alt": "Miestnosť na box vo fitclube"
       },
       "slots": [],
-      "desc": "Individuálny tréning boxu s trénerom. Termín si dohodnete priamo s ním po telefóne."
+      "desc": "Tréner sa bude venovať iba vám. Termín si dohodnete u nás na recepcii."
     }
   ],
   hours: {
@@ -267,9 +280,9 @@ window.SANVAN = {
          Študenti = držitelia ISIC, ITIC, EYCA. Že −10 % pre nich platí na obe 6-mesačné permanentky (30 aj 50 vstupov),
          je predpoklad: súčasný web píše „z vybraných permanentiek s platnosťou 6 mesiacov" (OQ-31). */
       discount: { label: "Som študent alebo dôchodca" },
-      club: { name: "Klubový preukaz", price: 2, changed: "2026-02-01", for: { stu: { price: 0 } } },
+      club: { name: "Klubový preukaz", price: 2, changed: "2026-02-01", for: { stu: { price: 0 }, sen: { price: 0 } } },
       plans: [
-        { name: "Jednorazový vstup", price: 3.5, changed: "2026-02-01", per: "1 vstup", items: ["Max. 2 h + 15 min", "Pri prvom vstupe doklad", "Bez klubového preukazu"], cta: "Prísť zacvičiť" },
+        { name: "Jednorazový vstup", price: 3.5, changed: "2026-02-01", per: "1 vstup", items: ["Max. 2 h + 15 min", "Pri prvom vstupe doklad", "Bez klubového preukazu"], cta: "Prísť si zacvičiť" },
         { name: "10 vstupov", price: 33, changed: "2026-02-01", entries: 10, hint: "Lacnejšie ako jednotlivé vstupy", items: ["Platí 3 mesiace", "Max. 2 h + 15 min na vstup", "Potrebný klubový preukaz"], cta: "Kúpiť na recepcii" },
         { name: "Mesačná", price: 38, changed: "2026-02-01", tag: "Favorit", hot: true, student: { price: 31, changed: "2026-02-01" }, for: { stu: { price: 31 } }, items: ["Platí 1 mesiac", "Max. 2 h + 15 min na vstup", "Potrebný klubový preukaz"], cta: "Kúpiť na recepcii" },
         { name: "50 vstupov", price: 100, changed: "2026-02-01", entries: 50, for: { stu: { pct: 10 }, sen: { pct: 10 } }, items: ["Platí 6 mesiacov", "Max. 2 h + 15 min na vstup", "Potrebný klubový preukaz"], cta: "Kúpiť na recepcii" }

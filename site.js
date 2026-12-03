@@ -74,8 +74,8 @@
   const eur = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));
   let on = false;
   const val = r => on && r.for && r.for.sen ? Math.round(r.price * (100 - r.for.sen.pct)) / 100 : r.price;
-    /* štítok = úspora permanentky oproti jednotlivým vstupom (vždy z bežnej ceny); zľavu pre dôchodcov ukazuje prečiarknutá cena */
-  const row = r => { const v = val(r), off = v !== r.price, pct = r.entries ? Math.round((1 - r.price / (P.single * r.entries)) * 100) : 0;
+    /* štítok = úspora permanentky oproti jednotlivým vstupom podľa zobrazenej ceny, pri zapnutej zľave pre dôchodcov aj s ňou */
+  const row = r => { const v = val(r), off = v !== r.price, pct = r.entries ? Math.round((1 - v / (P.single * r.entries)) * 100) : 0;
     const badge = pct >= 15 ? '<em class="save">−' + pct + ' %</em>' : '';
     return '<div class="row' + (off ? ' off' : '') + '"><span>' + r.name + badge + (r.note ? '<small>' + r.note + '</small>' : '') + '</span><b class="num">' +
       (off ? '<s>' + eur(r.price) + ' €</s> <span class="new">' + eur(v) + ' €</span>' : eur(v) + ' €') + '</b></div>'; };
@@ -114,7 +114,7 @@
       return day.length ? '<div class="day" data-d="' + (i + 1) + '"><h3>' + LO[i] + '</h3>' + day.map(x => '<p><span class="' + x.l.id + '">' + x.t + '</span><span class="nm"><b>' + x.l.name + '</b><small>' + x.l.trainer + '</small></span><em>' + x.l.price + dur(x.l) + '</em></p>').join('') + '</div>' : '';
     }).join(''),
     legend: () => L.filter(l => l.slots.length).map(l => '<span class="k"><i class="sw ' + l.id + '"></i>' + (l.legend || l.name) + '</span>').join('') +
-      '<span>' + (box ? box.name + ': individuálne, termín po dohode s trénerom.' : '') + '</span>',
+      '<span>' + (box ? box.name + ': individuálne, termín si dohodnete na recepcii.' : '') + '</span>',
     cards: () => { const pal = ['c-r', 'c-o', 'c-y']; let n = 0; return L.map(l => {
       const days = l.slots.map(([d]) => SH[K.indexOf(d)]).join(', '), t = l.slots[0] && l.slots[0][1];
       const inner = l.slots.length ? '<small>' + days + '</small>' + t : '<small>termín</small><span class="long">individuálne</span>';
@@ -163,7 +163,7 @@
   const now = new Date();
   const cur = v => H[v].seasons ? (H[v].seasons.find(s => inSeason(s, now)) || H[v].seasons[0]) : H[v];
   /* pre koho je sauna otvorená: jedno pomenovanie pre celý web (dlhé do kalendára, krátke do štítkov) */
-  const WHO = { mix: ['Pre všetkých', 'všetci'], 'ženy': ['Pre ženy', 'ženy'] };
+  const WHO = { mix: ['Mix', 'mix'], 'ženy': ['Pre ženy', 'ženy'] };
   const short = x => (WHO[x] || [x, x])[1];
   const tag = iv => iv[0] && iv[0][2] ? (iv[0][2] === 'ženy' ? '<span class="hl z"><span>ženy</span></span>' : '<span class="hl">' + short(iv[0][2]) + '</span>') : '';
   const cell = (v, short) => v === 'res' ? '<td class="off">rezervácie</td>'
@@ -185,16 +185,16 @@
       const cells = K.map((k, i) => { const [cl, t, s] = kind(c.days[k]); return { i, cl, t, s }; });
       const head = '<h3 class="wk-h">' + c.name + ' <span class="per">' + period(c) + '</span></h3>';
       const grid = '<div class="wk">' + cells.map(x => '<div class="wk-d' + (x.i === today ? ' today' : '') + '"><p class="wk-n">' + LO[x.i] + (x.i === today ? '<small>dnes</small>' : '') + '</p>' +
-        '<div class="wk-c ' + x.cl + '"><b>' + (x.cl === 'mix' || x.cl === 'zeny' ? x.t.replace(' ', '<br>') : x.t) + '</b>' + (x.s ? '<span>' + x.s + '</span>' : '') + '</div></div>').join('') + '</div>';
+        '<div class="wk-c ' + x.cl + '"><b>' + x.t + '</b>' + (x.s ? '<span>' + x.s + '</span>' : '') + '</div></div>').join('') + '</div>';
       const used = new Set(cells.map(x => x.cl));
-      const key = '<div class="tt-note">' + [['mix', 'smix', WHO.mix[0]], ['zeny', 'szeny', WHO['ženy'][0]], ['res', 'sres', 'Rezervácie pre skupiny']]
+      const key = '<div class="tt-note">' + [['mix', 'smix', 'Mix (pre všetkých)'], ['zeny', 'szeny', WHO['ženy'][0]], ['res', 'sres', 'Rezervácie pre skupiny']]
         .filter(([k]) => used.has(k)).map(([, sw, t]) => '<span class="k"><i class="sw ' + sw + '"></i>' + t + '</span>').join('') + '</div>';
       return head + grid + key;
     },
     sentence(v) {
       const d = cur(v).days, by = lab => K.filter(k => Array.isArray(d[k]) && d[k].length && d[k][0][2] === lab);
       const parts = [];
-      if (by('mix').length) parts.push(when(by('mix')) + ' otvorená pre všetkých');
+      if (by('mix').length) parts.push(when(by('mix')) + ' máme otvorené pre všetkých');
       if (by('ženy').length) parts.push(when(by('ženy')) + ' pre ženy');
       const t = parts.join(', ') + '.';
       return t.charAt(0).toUpperCase() + t.slice(1);
@@ -227,7 +227,52 @@
   document.querySelectorAll('[data-hours]').forEach(el => { el.innerHTML = view[el.dataset.view](el.dataset.hours); });
   /* počet lekcií v texte (napr. „z piatich skupinových lekcií") podľa dát, nie natvrdo */
   const NUM = ['', 'jednej', 'dvoch', 'troch', 'štyroch', 'piatich', 'šiestich', 'siedmich', 'ôsmich', 'deviatich', 'desiatich'];
+  /* mená lektorov v texte podľa rozvrhu lekcií (D-023) */
+  document.querySelectorAll('[data-lessons-trainers]').forEach(el => {
+    const t = [...new Set(window.SANVAN.lessons.filter(l => l.slots.length).map(l => l.trainer))];
+    if (t.length > 1) el.textContent = t.slice(0, -1).join(', ') + ' a ' + t[t.length - 1];
+  });
   document.querySelectorAll('[data-lessons-count]').forEach(el => { const n = window.SANVAN.lessons.length; el.textContent = NUM[n] || n; });
+})();
+
+/* Novinky: platné podľa dátumu z data.js. Bez platnej novinky sa odstráni sekcia aj všetky odkazy na ňu. */
+(function(){
+  const d = new Date(), p2 = n => String(n).padStart(2, '0'), today = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const N = (window.SANVAN.news || []).filter(n => (!n.from || n.from <= today) && (!n.to || today <= n.to));
+  const q = x => document.querySelector('[data-news="' + x + '"]');
+  if (!N.length) {
+    document.querySelectorAll('a[href$="#novinky"]').forEach(a => (a.closest('li') || a).remove());
+    document.querySelectorAll('#novinky,[data-news="line"]').forEach(x => x.remove());
+    return;
+  }
+  const list = q('list'); if (!list) return;
+  const card = (x, y, rot, bg, ink, rib, dark, name, img, id) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ' 185 115)"><clipPath id="' + id + '"><rect width="370" height="230" rx="12"/></clipPath>' +
+    '<rect x="6" y="10" width="370" height="230" rx="12" fill="#000" opacity=".45"/><g clip-path="url(#' + id + ')"><rect width="370" height="230" fill="' + bg + '"/>' +
+    '<g transform="translate(104 196) scale(.74)"><image href="' + img + '" x="-100" y="-87" width="200" height="174" preserveAspectRatio="xMidYMid slice" clip-path="url(#hexc)"/><use href="#hexp" fill="none" stroke="' + ink + '" stroke-width="4"/></g>' +
+    '<use href="#hexp" transform="translate(225 266) scale(.74)" fill="' + dark + '"/><rect x="284" width="30" height="230" fill="' + rib + '"/></g>' +
+    '<text x="24" y="58" font-size="44" font-weight="900" letter-spacing="-1" fill="' + ink + '">' + name + '</text><text x="25" y="86" font-size="18" font-weight="700" fill="' + ink + '">Darčeková<tspan x="25" dy="22">permanentka</tspan></text>' +
+    '<g transform="translate(299 70)" fill="' + rib + '" stroke="' + bg + '" stroke-width="3" stroke-linejoin="round"><path d="M0 4L-34 58L-17 55L-9 70L8 8Z"/><path d="M0 4L34 58L17 55L9 70L-8 8Z"/><path d="M0 0C-18 -34 -58 -38 -58 -8C-58 20 -20 18 0 0Z"/><path d="M0 0C18 -34 58 -38 58 -8C58 20 20 18 0 0Z"/><rect x="-12" y="-13" width="24" height="25" rx="6"/></g></g>';
+  const gift = '<svg viewBox="0 0 640 440" aria-hidden="true">' +
+    card(14, 34, -7, '#d63322', '#fff', '#ffcc18', '#bf2a1a', 'SAN-VAN', 'assets/fit-hex6.jpg', 'gc1') +
+    card(246, 178, 5, '#ffcc18', '#1a1a1a', '#d63322', '#e6b000', 'SAN-VAN', 'assets/sauna-hex.jpg', 'gc2') + '</svg>';
+  const text = (n, big) => (big ? '<h2 class="big"><small>Novinka</small> ' + n.title + '</h2>' : '<h3>' + n.title + '</h3>') + '<p>' + n.text + '</p>' + (n.links ? '<div class="go">' + n.links.map(([t, h, c]) => '<a class="btn ' + (c || 'btn-ghost') + '" href="' + h + '">' + t + '</a>').join('') + '</div>' : '');
+  const art = n => n.art === 'gift' ? '<div class="art">' + gift + '</div>' : n.photo ? '<div class="art"><img class="photo-grade" src="' + n.photo + '" alt="' + (n.alt || '') + '"></div>' : '';
+  list.innerHTML = '<article class="top">' + art(N[0]) + '<div class="tx">' + text(N[0], true) + '</div></article>' +
+    (N.length > 1 ? '<div class="more">' + N.slice(1).map(n => '<article>' + text(n) + '</article>').join('') + '</div>' : '');
+  /* upozornenie v úvode: na širokej obrazovke šesťuholník, na užšej riadok pod nadpisom */
+  const hex = q('hex'), line = q('short'), sh = N[0].short || [N[0].title], gf = N[0].art === 'gift';
+  const bow = '<g class="bow"><path d="M0 4L-30 50L-15 47L-8 60L8 8Z"/><path d="M0 4L30 50L15 47L8 60L-8 8Z"/><path d="M0 0C-18 -34 -58 -38 -58 -8C-58 20 -20 18 0 0Z"/><path d="M0 0C18 -34 58 -38 58 -8C58 20 20 18 0 0Z"/><rect x="-12" y="-13" width="24" height="25" rx="6"/></g>';
+  if (line) {
+    line.innerHTML = '<svg class="ic" viewBox="-104 -91 208 182" aria-hidden="true"><use href="#hexp"/>' + (gf ? '<g transform="translate(0 -12) scale(1.15)">' + bow + '</g>' : '<text text-anchor="middle" y="34">!</text>') + '</svg>' +
+      '<span><small>Novinka</small><b>' + sh.join(' ') + '</b></span><svg class="ar" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2L10 10L2 18"/></svg>';
+    line.hidden = false;
+  }
+  /* šesťuholník je odkaz navyše (menu vedie na to isté), preto nie je v poradí klávesu Tab */
+  if (hex) { const y0 = (gf ? -12 : 12) - (sh.length - 2) * 12;
+    hex.innerHTML = '<a href="#novinky" tabindex="-1" class="nhex"><use href="#hexp"/><text class="m" text-anchor="middle" y="' + (y0 - 26) + '">Novinka</text>' +
+      sh.map((x, i) => '<text text-anchor="middle" y="' + (y0 + i * 25) + '">' + x + '</text>').join('') + (gf ? '<g transform="translate(0 45) scale(.5)">' + bow + '</g>' : '') + '</a>'; }
+  /* odkaz v SVG nepozná plynulý posun z menu, preto klikne na odkaz v texte */
+  if (hex && line) hex.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); line.click(); });
 })();
 
 /* Len prototyp: aktuálna sekcia v menu a dnešný deň v rozvrhu (D-022), nezalomiteľné medzery. */
